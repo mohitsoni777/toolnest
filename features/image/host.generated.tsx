@@ -5,7 +5,20 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "image-viewer": dynamic(() => import("./tools/image-viewer"), { loading: ToolLoading }),
   "image-resizer": dynamic(() => import("./tools/image-resizer"), { loading: ToolLoading }),
+  "image-cropper": dynamic(() => import("./tools/image-cropper"), { loading: ToolLoading }),
+  "image-compressor": dynamic(() => import("./tools/image-compressor"), { loading: ToolLoading }),
+  "image-format-converter": dynamic(() => import("./tools/image-format-converter"), { loading: ToolLoading }),
+  "webp-converter": dynamic(() => import("./tools/webp-converter"), { loading: ToolLoading }),
+  "image-metadata-viewer": dynamic(() => import("./tools/image-metadata-viewer"), { loading: ToolLoading }),
+  "image-rotator": dynamic(() => import("./tools/image-rotator"), { loading: ToolLoading }),
+  "image-flipper": dynamic(() => import("./tools/image-flipper"), { loading: ToolLoading }),
+  "brightness-adjuster": dynamic(() => import("./tools/brightness-adjuster"), { loading: ToolLoading }),
+  "contrast-adjuster": dynamic(() => import("./tools/contrast-adjuster"), { loading: ToolLoading }),
+  "blur-tool": dynamic(() => import("./tools/blur-tool"), { loading: ToolLoading }),
+  "sharpen-tool": dynamic(() => import("./tools/sharpen-tool"), { loading: ToolLoading }),
+  "grayscale-and-monochrome": dynamic(() => import("./tools/grayscale-and-monochrome"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
