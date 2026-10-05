@@ -14459,7 +14459,7 @@
      "Pretty HTML"
     ],
     "studio": "text",
-    "slug": "markdown-html"
+    "slug": "markdown-to-html"
    },
    {
     "id": "TXT-034",
@@ -14474,7 +14474,7 @@
      "Copy Markdown"
     ],
     "studio": "text",
-    "slug": "html-markdown"
+    "slug": "html-to-markdown"
    },
    {
     "id": "TXT-035",
@@ -27141,7 +27141,7 @@
      "Batch Support"
     ],
     "studio": "pdf",
-    "slug": "pdf-jpg"
+    "slug": "pdf-to-jpg"
    },
    {
     "id": "PDF-022",
@@ -27155,7 +27155,7 @@
      "Batch"
     ],
     "studio": "pdf",
-    "slug": "pdf-png"
+    "slug": "pdf-to-png"
    },
    {
     "id": "PDF-023",
@@ -27172,7 +27172,7 @@
      "Compression"
     ],
     "studio": "pdf",
-    "slug": "images-pdf"
+    "slug": "images-to-pdf"
    },
    {
     "id": "PDF-024",
@@ -27186,7 +27186,7 @@
      "Page Size"
     ],
     "studio": "pdf",
-    "slug": "svg-pdf"
+    "slug": "svg-to-pdf"
    },
    {
     "id": "PDF-025",
@@ -27201,7 +27201,7 @@
      "Footers"
     ],
     "studio": "pdf",
-    "slug": "html-pdf"
+    "slug": "html-to-pdf"
    },
    {
     "id": "PDF-026",
@@ -27215,7 +27215,7 @@
      "Export"
     ],
     "studio": "pdf",
-    "slug": "markdown-pdf"
+    "slug": "markdown-to-pdf"
    },
    {
     "id": "PDF-027",
@@ -27230,7 +27230,7 @@
      "Footers"
     ],
     "studio": "pdf",
-    "slug": "txt-pdf"
+    "slug": "txt-to-pdf"
    },
    {
     "id": "PDF-028",
@@ -27244,7 +27244,7 @@
      "Export"
     ],
     "studio": "pdf",
-    "slug": "json-pdf"
+    "slug": "json-to-pdf"
    },
    {
     "id": "PDF-029",
@@ -27258,7 +27258,7 @@
      "Auto Width"
     ],
     "studio": "pdf",
-    "slug": "csv-pdf"
+    "slug": "csv-to-pdf"
    },
    {
     "id": "PDF-030",
@@ -27268,7 +27268,7 @@
     "description": "Convert spreadsheets into printable PDFs. Launch Basic Browser Version Future Advanced Spreadsheet Rendering",
     "features": [],
     "studio": "pdf",
-    "slug": "excel-pdf"
+    "slug": "excel-to-pdf"
    },
    {
     "id": "PDF-031",
@@ -27278,7 +27278,7 @@
     "description": "Browser-based DOCX to PDF conversion. Launch Basic Formatting Future Advanced DOCX Rendering",
     "features": [],
     "studio": "pdf",
-    "slug": "word-pdf"
+    "slug": "word-to-pdf"
    },
    {
     "id": "PDF-032",
@@ -27288,7 +27288,7 @@
     "description": "Convert PPTX presentations into PDF. Launch Slide Rendering",
     "features": [],
     "studio": "pdf",
-    "slug": "powerpoint-pdf"
+    "slug": "powerpoint-to-pdf"
    },
    {
     "id": "PDF-033",
@@ -27304,7 +27304,7 @@
      "Some websites may block rendering because of browser security restrictions."
     ],
     "studio": "pdf",
-    "slug": "web-page-pdf"
+    "slug": "web-page-to-pdf"
    },
    {
     "id": "PDF-034",
@@ -27318,7 +27318,7 @@
      "Grid Layout"
     ],
     "studio": "pdf",
-    "slug": "qr-code-pdf"
+    "slug": "qr-code-to-pdf"
    },
    {
     "id": "PDF-035",
@@ -27333,7 +27333,7 @@
      "Print Ready"
     ],
     "studio": "pdf",
-    "slug": "barcode-pdf"
+    "slug": "barcode-to-pdf"
    },
    {
     "id": "PDF-036",

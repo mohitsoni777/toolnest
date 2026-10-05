@@ -66,7 +66,7 @@ LIST_KEYS = {"Features", "Inputs", "Outputs", "Options", "Modes", "Formats",
 
 
 def slugify(name):
-    s = name.lower().replace("&", " and ").replace("+", " plus ")
+    s = name.lower().replace("&", " and ").replace("+", " plus ").replace("→", " to ").replace("->", " to ").replace("⇄", " ").replace("↔", " ")
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return re.sub(r"-{2,}", "-", s)
 

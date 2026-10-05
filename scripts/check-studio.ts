@@ -23,9 +23,14 @@ const arg = (name: string) => {
   const i = process.argv.indexOf(name);
   return i > -1 ? process.argv[i + 1] : undefined;
 };
-const only = arg("--only");
-const skip = new Set((arg("--skip") ?? "").split(",").filter(Boolean));
 const studioDir = join(root, "features", studio);
+const only = arg("--only");
+const onlySlugs = only ? only.split(",").map((x) => x.trim()).filter(Boolean) : [];
+/** Folders this run is responsible for: just the listed tools, or the whole studio. */
+const scopeDirs = onlySlugs.length
+  ? [...onlySlugs.map((s) => join(studioDir, "tools", s)), ...(existsSync(join(studioDir, "_shared")) ? [join(studioDir, "_shared")] : [])]
+  : [studioDir];
+const skip = new Set((arg("--skip") ?? "").split(",").filter(Boolean));
 const npx = process.platform === "win32" ? "npx.cmd" : "npx";
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -79,9 +84,15 @@ step("tsc", () => {
           "../components/charts/**/*",
           "../components/tool-kit/**/*",
           "../lib/*.ts",
-          `../features/${studio}/**/*`,
+          ...scopeDirs.map((d) => `../${relative(root, d)}/**/*`),
         ],
-        exclude: ["../node_modules", "../features/catalog.generated.ts"],
+        exclude: [
+          "../node_modules",
+          "../features/catalog.generated.ts",
+          // With --only, skip generated files: they import every tool in the studio,
+          // including ones other builders are still writing.
+          ...(onlySlugs.length ? [`../features/${studio}/*.generated.ts`, `../features/${studio}/*.generated.tsx`] : []),
+        ],
       },
       null,
       2,
@@ -90,10 +101,10 @@ step("tsc", () => {
   return run(npx, ["tsc", "-p", relative(root, cfg)]);
 });
 
-step("lint", () => run(npx, ["eslint", "--max-warnings", "0", relative(root, studioDir)]));
+step("lint", () => run(npx, ["eslint", "--max-warnings", "0", ...scopeDirs.filter((d) => existsSync(d)).map((d) => relative(root, d))]));
 
 step("test", () => {
-  const tests = walk(studioDir).filter((f) => f.endsWith(".test.ts") && (!only || only.split(",").some((s) => f.includes(`/tools/${s}/`))));
+  const tests = scopeDirs.flatMap((d) => walk(d)).filter((f) => f.endsWith(".test.ts"));
   if (tests.length === 0) {
     console.log("no tests found");
     return true;
