@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Old studio components kept only as reference while tools are ported.
+    "legacy/**",
+    ".check/**",
+    "public/vendor/**",
   ]),
 ]);
 

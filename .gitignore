@@ -42,3 +42,7 @@ next-env.d.ts
 
 # unrelated data export, keep out of the repo and the public site
 /public/board_data.json
+
+# generated at install / by scripts
+/public/vendor/
+/.check/
