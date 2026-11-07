@@ -6,6 +6,18 @@ import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
   "merge-pdf": dynamic(() => import("./tools/merge-pdf"), { loading: ToolLoading }),
+  "split-pdf": dynamic(() => import("./tools/split-pdf"), { loading: ToolLoading }),
+  "extract-pages": dynamic(() => import("./tools/extract-pages"), { loading: ToolLoading }),
+  "delete-pages": dynamic(() => import("./tools/delete-pages"), { loading: ToolLoading }),
+  "rotate-pages": dynamic(() => import("./tools/rotate-pages"), { loading: ToolLoading }),
+  "reorder-pages": dynamic(() => import("./tools/reorder-pages"), { loading: ToolLoading }),
+  "page-number-generator": dynamic(() => import("./tools/page-number-generator"), { loading: ToolLoading }),
+  "add-watermark": dynamic(() => import("./tools/add-watermark"), { loading: ToolLoading }),
+  "crop-pdf": dynamic(() => import("./tools/crop-pdf"), { loading: ToolLoading }),
+  "compress-pdf": dynamic(() => import("./tools/compress-pdf"), { loading: ToolLoading }),
+  "pdf-metadata-viewer": dynamic(() => import("./tools/pdf-metadata-viewer"), { loading: ToolLoading }),
+  "remove-pdf-metadata": dynamic(() => import("./tools/remove-pdf-metadata"), { loading: ToolLoading }),
+  "unlock-pdf": dynamic(() => import("./tools/unlock-pdf"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
