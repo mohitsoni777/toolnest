@@ -5,6 +5,21 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "mortgage-calculator": dynamic(() => import("./tools/mortgage-calculator"), { loading: ToolLoading }),
+  "emi-calculator-pro": dynamic(() => import("./tools/emi-calculator-pro"), { loading: ToolLoading }),
+  "loan-eligibility-calculator": dynamic(() => import("./tools/loan-eligibility-calculator"), { loading: ToolLoading }),
+  "down-payment-calculator": dynamic(() => import("./tools/down-payment-calculator"), { loading: ToolLoading }),
+  "property-affordability-calculator": dynamic(() => import("./tools/property-affordability-calculator"), { loading: ToolLoading }),
+  "property-price-per-sq-ft-calculator": dynamic(() => import("./tools/property-price-per-sq-ft-calculator"), { loading: ToolLoading }),
+  "area-conversion-calculator": dynamic(() => import("./tools/area-conversion-calculator"), { loading: ToolLoading }),
+  "property-value-estimator": dynamic(() => import("./tools/property-value-estimator"), { loading: ToolLoading }),
+  "rental-yield-calculator": dynamic(() => import("./tools/rental-yield-calculator"), { loading: ToolLoading }),
+  "property-roi-calculator": dynamic(() => import("./tools/property-roi-calculator"), { loading: ToolLoading }),
+  "real-estate-investment-analyzer": dynamic(() => import("./tools/real-estate-investment-analyzer"), { loading: ToolLoading }),
+  "rent-vs-buy-calculator": dynamic(() => import("./tools/rent-vs-buy-calculator"), { loading: ToolLoading }),
+  "home-renovation-budget-calculator": dynamic(() => import("./tools/home-renovation-budget-calculator"), { loading: ToolLoading }),
+  "construction-cost-calculator": dynamic(() => import("./tools/construction-cost-calculator"), { loading: ToolLoading }),
+  "property-comparison-tool": dynamic(() => import("./tools/property-comparison-tool"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
