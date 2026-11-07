@@ -5,6 +5,16 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "bmi-calculator": dynamic(() => import("./tools/bmi-calculator"), { loading: ToolLoading }),
+  "bmr-calculator": dynamic(() => import("./tools/bmr-calculator"), { loading: ToolLoading }),
+  "tdee-calculator": dynamic(() => import("./tools/tdee-calculator"), { loading: ToolLoading }),
+  "calorie-deficit-calculator": dynamic(() => import("./tools/calorie-deficit-calculator"), { loading: ToolLoading }),
+  "body-fat-percentage-calculator": dynamic(() => import("./tools/body-fat-percentage-calculator"), { loading: ToolLoading }),
+  "protein-intake-calculator": dynamic(() => import("./tools/protein-intake-calculator"), { loading: ToolLoading }),
+  "water-intake-calculator": dynamic(() => import("./tools/water-intake-calculator"), { loading: ToolLoading }),
+  "workout-planner": dynamic(() => import("./tools/workout-planner"), { loading: ToolLoading }),
+  "exercise-library": dynamic(() => import("./tools/exercise-library"), { loading: ToolLoading }),
+  "one-rep-max-calculator": dynamic(() => import("./tools/one-rep-max-calculator"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
