@@ -5,7 +5,17 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "simple-interest-calculator": dynamic(() => import("./tools/simple-interest-calculator"), { loading: ToolLoading }),
+  "compound-interest-calculator": dynamic(() => import("./tools/compound-interest-calculator"), { loading: ToolLoading }),
   "emi-calculator": dynamic(() => import("./tools/emi-calculator"), { loading: ToolLoading }),
+  "loan-calculator": dynamic(() => import("./tools/loan-calculator"), { loading: ToolLoading }),
+  "home-loan-calculator": dynamic(() => import("./tools/home-loan-calculator"), { loading: ToolLoading }),
+  "sip-calculator": dynamic(() => import("./tools/sip-calculator"), { loading: ToolLoading }),
+  "fd-calculator": dynamic(() => import("./tools/fd-calculator"), { loading: ToolLoading }),
+  "retirement-calculator": dynamic(() => import("./tools/retirement-calculator"), { loading: ToolLoading }),
+  "inflation-calculator": dynamic(() => import("./tools/inflation-calculator"), { loading: ToolLoading }),
+  "savings-goal-calculator": dynamic(() => import("./tools/savings-goal-calculator"), { loading: ToolLoading }),
+  "budget-planner": dynamic(() => import("./tools/budget-planner"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
