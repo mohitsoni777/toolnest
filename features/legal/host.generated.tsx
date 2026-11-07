@@ -5,7 +5,22 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "contract-template-generator": dynamic(() => import("./tools/contract-template-generator"), { loading: ToolLoading }),
   "nda-generator": dynamic(() => import("./tools/nda-generator"), { loading: ToolLoading }),
+  "freelance-agreement-builder": dynamic(() => import("./tools/freelance-agreement-builder"), { loading: ToolLoading }),
+  "employment-agreement-template": dynamic(() => import("./tools/employment-agreement-template"), { loading: ToolLoading }),
+  "offer-letter-generator": dynamic(() => import("./tools/offer-letter-generator"), { loading: ToolLoading }),
+  "partnership-agreement-builder": dynamic(() => import("./tools/partnership-agreement-builder"), { loading: ToolLoading }),
+  "terms-and-conditions-generator": dynamic(() => import("./tools/terms-and-conditions-generator"), { loading: ToolLoading }),
+  "privacy-policy-generator": dynamic(() => import("./tools/privacy-policy-generator"), { loading: ToolLoading }),
+  "disclaimer-generator": dynamic(() => import("./tools/disclaimer-generator"), { loading: ToolLoading }),
+  "refund-policy-generator": dynamic(() => import("./tools/refund-policy-generator"), { loading: ToolLoading }),
+  "service-agreement-builder": dynamic(() => import("./tools/service-agreement-builder"), { loading: ToolLoading }),
+  "business-policy-generator": dynamic(() => import("./tools/business-policy-generator"), { loading: ToolLoading }),
+  "compliance-checklist-builder": dynamic(() => import("./tools/compliance-checklist-builder"), { loading: ToolLoading }),
+  "legal-document-organizer": dynamic(() => import("./tools/legal-document-organizer"), { loading: ToolLoading }),
+  "legal-documentation-workspace": dynamic(() => import("./tools/legal-documentation-workspace"), { loading: ToolLoading }),
+  "business-agreement-generator": dynamic(() => import("./tools/business-agreement-generator"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
