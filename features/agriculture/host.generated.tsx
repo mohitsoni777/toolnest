@@ -5,6 +5,10 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "land-area-calculator": dynamic(() => import("./tools/land-area-calculator"), { loading: ToolLoading }),
+  "area-unit-converter": dynamic(() => import("./tools/area-unit-converter"), { loading: ToolLoading }),
+  "crop-yield-calculator": dynamic(() => import("./tools/crop-yield-calculator"), { loading: ToolLoading }),
+  "seed-rate-calculator": dynamic(() => import("./tools/seed-rate-calculator"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
