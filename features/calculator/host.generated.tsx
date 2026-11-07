@@ -5,6 +5,18 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "basic-calculator": dynamic(() => import("./tools/basic-calculator"), { loading: ToolLoading }),
+  "scientific-calculator": dynamic(() => import("./tools/scientific-calculator"), { loading: ToolLoading }),
+  "percentage-calculator": dynamic(() => import("./tools/percentage-calculator"), { loading: ToolLoading }),
+  "average-calculator": dynamic(() => import("./tools/average-calculator"), { loading: ToolLoading }),
+  "fraction-calculator": dynamic(() => import("./tools/fraction-calculator"), { loading: ToolLoading }),
+  "number-base-converter": dynamic(() => import("./tools/number-base-converter"), { loading: ToolLoading }),
+  "binary-calculator": dynamic(() => import("./tools/binary-calculator"), { loading: ToolLoading }),
+  "age-calculator": dynamic(() => import("./tools/age-calculator"), { loading: ToolLoading }),
+  "date-difference-calculator": dynamic(() => import("./tools/date-difference-calculator"), { loading: ToolLoading }),
+  "time-duration-calculator": dynamic(() => import("./tools/time-duration-calculator"), { loading: ToolLoading }),
+  "bmi-calculator": dynamic(() => import("./tools/bmi-calculator"), { loading: ToolLoading }),
+  "bmr-calculator": dynamic(() => import("./tools/bmr-calculator"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
