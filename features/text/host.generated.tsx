@@ -5,7 +5,21 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "word-counter": dynamic(() => import("./tools/word-counter"), { loading: ToolLoading }),
+  "character-counter": dynamic(() => import("./tools/character-counter"), { loading: ToolLoading }),
+  "reading-time-calculator": dynamic(() => import("./tools/reading-time-calculator"), { loading: ToolLoading }),
+  "text-statistics": dynamic(() => import("./tools/text-statistics"), { loading: ToolLoading }),
   "case-converter": dynamic(() => import("./tools/case-converter"), { loading: ToolLoading }),
+  "capitalize-text": dynamic(() => import("./tools/capitalize-text"), { loading: ToolLoading }),
+  "remove-extra-spaces": dynamic(() => import("./tools/remove-extra-spaces"), { loading: ToolLoading }),
+  "remove-empty-lines": dynamic(() => import("./tools/remove-empty-lines"), { loading: ToolLoading }),
+  "sort-lines": dynamic(() => import("./tools/sort-lines"), { loading: ToolLoading }),
+  "remove-duplicate-lines": dynamic(() => import("./tools/remove-duplicate-lines"), { loading: ToolLoading }),
+  "reverse-text": dynamic(() => import("./tools/reverse-text"), { loading: ToolLoading }),
+  "find-and-replace": dynamic(() => import("./tools/find-and-replace"), { loading: ToolLoading }),
+  "slug-generator": dynamic(() => import("./tools/slug-generator"), { loading: ToolLoading }),
+  "text-cleaner": dynamic(() => import("./tools/text-cleaner"), { loading: ToolLoading }),
+  "text-repeater": dynamic(() => import("./tools/text-repeater"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
