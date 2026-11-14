@@ -21,6 +21,34 @@ export interface ProcessContext {
   /** 0–100 plus an optional label like "Page 3 of 10". */
   onProgress: (percent: number, label?: string) => void;
   signal: AbortSignal;
+  /** Report a non-fatal problem (e.g. one file in a batch failed); shown next to the results. */
+  warn: (message: string) => void;
+}
+
+/**
+ * Run `fn` on each file, skipping (and warning about) files that fail instead of aborting
+ * the whole batch. Throws only when every file failed.
+ */
+export async function processEachFile(
+  files: File[],
+  ctx: ProcessContext,
+  fn: (file: File, index: number) => Promise<FileResult | FileResult[]>,
+): Promise<FileResult[]> {
+  const out: FileResult[] = [];
+  let lastError = "";
+  for (let i = 0; i < files.length; i++) {
+    if (ctx.signal.aborted) break;
+    ctx.onProgress((i / files.length) * 100, `File ${i + 1} of ${files.length}`);
+    try {
+      const r = await fn(files[i], i);
+      out.push(...(Array.isArray(r) ? r : [r]));
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : String(e);
+      ctx.warn(`${files[i].name}: ${lastError}`);
+    }
+  }
+  if (!out.length && lastError) throw new Error(lastError);
+  return out;
 }
 
 export interface FileToolProps {
@@ -102,6 +130,7 @@ export function FileTool({
   const [progress, setProgress] = useState<{ pct: number; label?: string } | null>(null);
   const [results, setResults] = useState<FileResult[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [warnings, setWarnings] = useState<string[]>([]);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -139,6 +168,7 @@ export function FileTool({
 
   const run = async () => {
     setError(null);
+    setWarnings([]);
     setResults([]);
     setBusy(true);
     setProgress({ pct: 0 });
@@ -148,6 +178,7 @@ export function FileTool({
       const out = await process(files, opts, {
         onProgress: (pct, label) => setProgress({ pct, label }),
         signal: ac.signal,
+        warn: (m) => setWarnings((w) => [...w, m]),
       });
       if (!ac.signal.aborted) setResults(out);
     } catch (e) {
@@ -250,6 +281,16 @@ export function FileTool({
 
       {progress && <Progress value={progress.pct} label={progress.label ?? "Working…"} />}
       {error && <Alert tone="error">{error}</Alert>}
+      {warnings.length > 0 && (
+        <Alert tone="warning">
+          {warnings.length === 1 ? "1 file was skipped:" : `${warnings.length} files were skipped:`}
+          <ul className="mt-1 list-disc pl-5">
+            {warnings.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
 
       {results.length > 0 && (
         <div className="flex flex-col gap-2">

@@ -42,7 +42,14 @@ export function loadImage(src: Blob | string): Promise<HTMLImageElement> {
 export function canvasToBlob(canvas: HTMLCanvasElement, type = "image/png", quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error("Could not encode the image in this format."))),
+      (b) => {
+        if (!b) return reject(new Error("Could not encode the image in this format."));
+        // Browsers silently fall back to PNG for formats they cannot encode (e.g. WebP/AVIF in Safari).
+        if (type !== "image/png" && b.type && b.type !== type) {
+          return reject(new Error(`This browser cannot save ${type.replace("image/", "").toUpperCase()} images. Try PNG or JPEG.`));
+        }
+        resolve(b);
+      },
       type,
       quality,
     );

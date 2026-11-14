@@ -28,9 +28,23 @@ export async function copyText(text: string): Promise<boolean> {
 export async function copyImage(blob: Blob): Promise<boolean> {
   try {
     if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) return false;
-    await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
+    // Clipboards only accept PNG reliably; Safari also needs the item value to be a Promise
+    // created synchronously inside the user gesture.
+    const png = blob.type === "image/png" ? Promise.resolve(blob) : toPng(blob);
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
     return true;
   } catch {
     return false;
   }
+}
+
+async function toPng(blob: Blob): Promise<Blob> {
+  const bmp = await createImageBitmap(blob);
+  const canvas = document.createElement("canvas");
+  canvas.width = bmp.width;
+  canvas.height = bmp.height;
+  canvas.getContext("2d")?.drawImage(bmp, 0, 0);
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG encode failed"))), "image/png"),
+  );
 }
