@@ -51,6 +51,8 @@ export const STUDIOS: StudioInfo[] = [
     description: "Draft contracts, policies, letters and business documents from guided templates." },
   { slug: "productivity", name: "Productivity Studio", prefix: "PROD", icon: "ListChecks", accent: "cyan", specFile: "Productivity_Studio.md",
     description: "Planners, timers, trackers and organizers that help you focus and get things done." },
+  { slug: "fraud-help", name: "Fraud Help (India)", prefix: "FRD", icon: "ShieldAlert", accent: "rose", specFile: "",
+    description: "Step-by-step help after a cyber fraud in India: get money back, unfreeze a bank account and check if an offer is a scam." },
   { slug: "security", name: "Security Studio", prefix: "SEC", icon: "ShieldCheck", accent: "emerald", specFile: "Security_Studio.md",
     description: "Passwords, hashes, encryption, tokens and privacy checks, all computed locally." },
   { slug: "education", name: "Education Studio", prefix: "EDU", icon: "GraduationCap", accent: "blue", specFile: "Education_Studio.md",

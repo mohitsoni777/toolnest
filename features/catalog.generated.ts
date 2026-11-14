@@ -16,6 +16,7 @@ import { metas as seo } from "./seo/metas.generated";
 import { metas as social } from "./social/metas.generated";
 import { metas as legal } from "./legal/metas.generated";
 import { metas as productivity } from "./productivity/metas.generated";
+import { metas as fraud_help } from "./fraud-help/metas.generated";
 import { metas as security } from "./security/metas.generated";
 import { metas as education } from "./education/metas.generated";
 import { metas as health } from "./health/metas.generated";
@@ -53,6 +54,7 @@ export const TOOLS_BY_STUDIO: Record<string, ToolMeta[]> = {
   "social": social,
   "legal": legal,
   "productivity": productivity,
+  "fraud-help": fraud_help,
   "security": security,
   "education": education,
   "health": health,
