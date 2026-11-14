@@ -65,6 +65,8 @@ export interface FileToolProps {
   actionLabel: string;
   dropLabel?: ReactNode;
   dropHint?: ReactNode;
+  /** Replaces "Files stay on your device." for tools that send files to a server. */
+  dropPrivacy?: ReactNode;
   /** Show up/down buttons to change file order (merge tools). */
   reorderable?: boolean;
   /** Async per-file info shown in the list, e.g. "12 pages". */
@@ -111,6 +113,7 @@ export function FileTool({
   actionLabel,
   dropLabel,
   dropHint,
+  dropPrivacy,
   reorderable = false,
   describeFile,
   zipName = "toolnest-files.zip",
@@ -200,6 +203,7 @@ export function FileTool({
           onFiles={addFiles}
           label={dropLabel}
           hint={dropHint}
+          privacyNote={dropPrivacy}
           compact={files.length > 0}
           disabled={busy}
         />

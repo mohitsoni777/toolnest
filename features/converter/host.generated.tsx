@@ -5,6 +5,14 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "length-converter": dynamic(() => import("./tools/length-converter"), { loading: ToolLoading }),
+  "weight-converter": dynamic(() => import("./tools/weight-converter"), { loading: ToolLoading }),
+  "temperature-converter": dynamic(() => import("./tools/temperature-converter"), { loading: ToolLoading }),
+  "area-converter": dynamic(() => import("./tools/area-converter"), { loading: ToolLoading }),
+  "volume-converter": dynamic(() => import("./tools/volume-converter"), { loading: ToolLoading }),
+  "speed-converter": dynamic(() => import("./tools/speed-converter"), { loading: ToolLoading }),
+  "time-converter": dynamic(() => import("./tools/time-converter"), { loading: ToolLoading }),
+  "publisher-to-powerpoint": dynamic(() => import("./tools/publisher-to-powerpoint"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {

@@ -17,6 +17,8 @@ export interface DropzoneProps {
   compact?: boolean;
   /** Also accept files pasted with Ctrl/Cmd+V while the dropzone is focused. */
   allowPaste?: boolean;
+  /** Small privacy line under the hint. Default "Files stay on your device."; pass a note for tools that upload. */
+  privacyNote?: ReactNode;
   className?: string;
 }
 
@@ -45,6 +47,7 @@ export function Dropzone({
   disabled,
   compact = false,
   allowPaste = false,
+  privacyNote = "Files stay on your device.",
   className,
 }: DropzoneProps) {
   const inputId = useId();
@@ -113,7 +116,7 @@ export function Dropzone({
           {label ?? (multiple ? "Drop files here or click to choose" : "Drop a file here or click to choose")}
         </span>
         {hint && <span className="text-xs text-zinc-500 dark:text-zinc-400">{hint}</span>}
-        <span className="text-[11px] text-zinc-400">Files stay on your device.</span>
+        <span className="text-[11px] text-zinc-400">{privacyNote}</span>
         <input
           ref={inputRef}
           id={inputId}
