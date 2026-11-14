@@ -5,6 +5,17 @@ import type { ComponentType } from "react";
 import { ToolLoading } from "@/components/site/tool-loading";
 
 const TOOLS: Record<string, ComponentType> = {
+  "json-formatter": dynamic(() => import("./tools/json-formatter"), { loading: ToolLoading }),
+  "json-validator": dynamic(() => import("./tools/json-validator"), { loading: ToolLoading }),
+  "json-compare": dynamic(() => import("./tools/json-compare"), { loading: ToolLoading }),
+  "json-minifier": dynamic(() => import("./tools/json-minifier"), { loading: ToolLoading }),
+  "json-beautifier": dynamic(() => import("./tools/json-beautifier"), { loading: ToolLoading }),
+  "json-yaml-converter": dynamic(() => import("./tools/json-yaml-converter"), { loading: ToolLoading }),
+  "xml-formatter": dynamic(() => import("./tools/xml-formatter"), { loading: ToolLoading }),
+  "html-formatter": dynamic(() => import("./tools/html-formatter"), { loading: ToolLoading }),
+  "html-minifier": dynamic(() => import("./tools/html-minifier"), { loading: ToolLoading }),
+  "css-formatter": dynamic(() => import("./tools/css-formatter"), { loading: ToolLoading }),
+  "css-minifier": dynamic(() => import("./tools/css-minifier"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {
