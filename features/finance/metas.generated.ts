@@ -11,5 +11,6 @@ import m_retirement_calculator from "./tools/retirement-calculator/meta";
 import m_inflation_calculator from "./tools/inflation-calculator/meta";
 import m_savings_goal_calculator from "./tools/savings-goal-calculator/meta";
 import m_budget_planner from "./tools/budget-planner/meta";
+import m_epf_withdrawal_planner from "./tools/epf-withdrawal-planner/meta";
 
-export const metas: ToolMeta[] = [m_simple_interest_calculator, m_compound_interest_calculator, m_emi_calculator, m_loan_calculator, m_home_loan_calculator, m_sip_calculator, m_fd_calculator, m_retirement_calculator, m_inflation_calculator, m_savings_goal_calculator, m_budget_planner];
+export const metas: ToolMeta[] = [m_simple_interest_calculator, m_compound_interest_calculator, m_emi_calculator, m_loan_calculator, m_home_loan_calculator, m_sip_calculator, m_fd_calculator, m_retirement_calculator, m_inflation_calculator, m_savings_goal_calculator, m_budget_planner, m_epf_withdrawal_planner];

@@ -16,6 +16,7 @@ const TOOLS: Record<string, ComponentType> = {
   "inflation-calculator": dynamic(() => import("./tools/inflation-calculator"), { loading: ToolLoading }),
   "savings-goal-calculator": dynamic(() => import("./tools/savings-goal-calculator"), { loading: ToolLoading }),
   "budget-planner": dynamic(() => import("./tools/budget-planner"), { loading: ToolLoading }),
+  "epf-withdrawal-planner": dynamic(() => import("./tools/epf-withdrawal-planner"), { loading: ToolLoading }),
 };
 
 export default function StudioToolHost({ slug }: { slug: string }) {

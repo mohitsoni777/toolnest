@@ -54,6 +54,8 @@ export interface CalculatorToolProps {
   storageKey?: string;
   /** true or a default currency code ("INR") to show a currency picker. */
   currency?: boolean | string;
+  /** Use the `currency` code as fixed and hide the picker (e.g. tools for one country's rules). */
+  lockCurrency?: boolean;
   /** Shown in a "How it's calculated" section. */
   formula?: ReactNode;
   columns?: 1 | 2;
@@ -77,6 +79,7 @@ export function CalculatorTool({
   compute,
   storageKey,
   currency,
+  lockCurrency,
   formula,
   columns = 2,
   resultsTitle = "Results",
@@ -98,7 +101,7 @@ export function CalculatorTool({
     if (hasToday) setValues((v) => fillToday(fields, v));
   });
 
-  const cur = String(values.currency ?? "USD");
+  const cur = lockCurrency && typeof currency === "string" ? currency : String(values.currency ?? "USD");
   const missing = firstMissing(fields, values);
 
   const valuesKey = JSON.stringify(values);
@@ -136,7 +139,7 @@ export function CalculatorTool({
             Reset
           </Button>
         </div>
-        {currency && (
+        {currency && !lockCurrency && (
           <Field label="Currency" className="mb-4">
             <Select value={cur} onChange={(c) => setValues((v) => ({ ...v, currency: c }))} options={CURRENCIES.map((c) => ({ value: c.code, label: c.label }))} />
           </Field>
