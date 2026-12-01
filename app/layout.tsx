@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Thousands of free browser tools for PDF, images, text, developers, finance and everyday tasks. No signup, no uploads — files stay on your device.",
+    "Merge PDFs, resize images, format JSON and calculate loan payments with free online tools. Browse ToolNest by task or category.",
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website" },
 };

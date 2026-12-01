@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { ShieldCheck, Lock, CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Read how ToolNest handles browser processing, user input and local storage preferences.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

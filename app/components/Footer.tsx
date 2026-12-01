@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Lock, Wrench } from "lucide-react";
-import { STUDIOS } from "@/lib/studios";
+import { availableStudios } from "@/lib/catalog";
 
 const FEATURED = ["pdf", "image", "text", "developer", "finance", "calculator", "converter", "seo"];
 
 export default function Footer() {
-  const featured = FEATURED.map((s) => STUDIOS.find((x) => x.slug === s)).filter((s) => s !== undefined);
+  const featured = FEATURED.map((s) => availableStudios.find((x) => x.slug === s)).filter((s) => s !== undefined);
   return (
     <footer className="mt-auto border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -18,10 +18,10 @@ export default function Footer() {
               <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">ToolNest</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-              Thousands of free tools that run in your browser. Your files and data stay on your device.
+              Free online tools for documents, images, text, calculations and code.
             </p>
             <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-              <Lock className="size-3.5" /> Privacy first · no signup · no uploads
+              <Lock className="size-3.5" /> No signup required
             </p>
           </div>
           <div>

@@ -16,6 +16,7 @@ export function studioMetadata(studio: string, count: number): Metadata {
   const title = `${info.name} – ${count > 0 ? `${count} ` : ""}Free Online Tools`;
   return {
     title,
+    robots: count ? undefined : { index: false, follow: true },
     description: info.description,
     alternates: { canonical: studioPath(studio) },
     openGraph: { title, description: info.description, url: studioPath(studio), siteName: SITE_NAME, type: "website" },

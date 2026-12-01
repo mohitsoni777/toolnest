@@ -30,7 +30,7 @@ export default function Navbar() {
           className="hidden h-10 w-80 items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm text-zinc-500 transition-colors hover:bg-zinc-100 md:flex lg:w-96 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
         >
           <Search className="size-4" />
-          <span className="flex-1 text-left">Search 2,700+ tools…</span>
+          <span className="flex-1 text-left">Search tools…</span>
           <kbd className="rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 text-[11px] font-medium dark:border-zinc-700 dark:bg-zinc-800">⌘K</kbd>
         </button>
 

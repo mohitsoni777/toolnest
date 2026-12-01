@@ -5,7 +5,7 @@ export default defineTool({
   slug: "bmi-calculator",
   studio: "calculator",
   name: "BMI Calculator",
-  title: "BMI Calculator – Body Mass Index, Category & Healthy Weight",
+  title: "BMI Calculator – Compare WHO and Asia-Pacific BMI Categories",
   description:
     "Calculate your BMI from height and weight in metric or US units, see your category on the WHO or Asia-Pacific scale, and find your healthy weight range.",
   category: "Health",

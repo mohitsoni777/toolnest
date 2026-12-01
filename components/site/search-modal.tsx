@@ -154,7 +154,7 @@ export function SearchModal() {
                 setActive((a) => Math.max(a - 1, 0));
               } else if (e.key === "Enter") go(results[active]);
             }}
-            placeholder="Search 2,700+ tools — try “merge pdf”, “emi”, “json”…"
+            placeholder="Search tools — try “merge pdf”, “emi”, “json”…"
             aria-label="Search tools"
             className="h-14 flex-1 bg-transparent text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
           />

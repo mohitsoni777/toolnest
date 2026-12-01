@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Wrench, ShieldCheck, Zap, Cpu, CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About ToolNest",
+  description: "Learn how ToolNest builds free tools for everyday calculations, document editing, writing and development.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (
