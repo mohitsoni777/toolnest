@@ -45,6 +45,8 @@ export interface ToolMeta {
   privacy: "local" | "network";
   /** Required when privacy is "network": say what is fetched and from where. */
   networkNote?: string;
+  /** False while a required service is unconfigured. The direct URL still explains availability. */
+  available?: boolean;
 }
 
 export function defineTool(meta: ToolMeta): ToolMeta {

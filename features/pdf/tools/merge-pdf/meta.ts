@@ -38,5 +38,11 @@ export default defineTool({
       a: "Page content, text, images and most links are kept. Interactive form fields and the bookmark outline of the original files may not carry over to the merged document.",
     },
   ],
+  examples: [
+    {
+      title: "Combine a cover letter and a résumé",
+      body: "Place cover-letter.pdf first and resume.pdf second. A one-page letter and a two-page résumé produce one three-page PDF in that order.",
+    },
+  ],
   privacy: "local",
 });

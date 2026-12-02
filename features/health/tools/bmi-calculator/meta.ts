@@ -4,7 +4,7 @@ export default defineTool({
   id: "HEALTH-001",
   slug: "bmi-calculator",
   studio: "health",
-  name: "BMI Calculator",
+  name: "Adult BMI and Healthy Weight Calculator",
   title: "BMI Calculator – Body Mass Index, Category & Healthy Weight",
   description:
     "Calculate your Body Mass Index in metric or imperial units, see your WHO category and the healthy weight range for your height. Free, private, no signup.",

@@ -50,5 +50,11 @@ export default defineTool({
       a: "No. Encoding and decoding use your browser's built-in image codecs on your device, and nothing is sent to a server.",
     },
   ],
+  examples: [
+    {
+      title: "Keep the transparent background of a logo",
+      body: "For a WebP logo that needs to open in a PNG-only editor, choose WebP to PNG. Transparent pixels stay transparent, and the resulting file may be larger.",
+    },
+  ],
   privacy: "local",
 });

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { availableStudios } from "@/lib/catalog";
+import { availableStudios, toolsByStudio, availableTools } from "@/lib/catalog";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/site/json-ld";
 import Link from "next/link";
 import { ArrowRight, Lock, WifiOff, Zap } from "lucide-react";
-import { ALL_TOOLS, TOOLS_BY_STUDIO } from "@/features/catalog.generated";
 import { ACCENT_TEXT } from "@/lib/studios";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
@@ -16,8 +15,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const POPULAR_FROM = ["pdf", "image", "finance", "text", "developer", "converter", "calculator", "health", "seo"];
 
 export default function Home() {
-  const total = ALL_TOOLS.length;
-  const popular = POPULAR_FROM.flatMap((s) => (TOOLS_BY_STUDIO[s] ?? []).filter((t) => t.priority === "P0").slice(0, 2)).slice(0, 18);
+  const total = availableTools.length;
+  const popular = POPULAR_FROM.flatMap((s) => (toolsByStudio[s] ?? []).filter((t) => t.priority === "P0").slice(0, 2)).slice(0, 18);
 
   return (
     <div className="flex flex-col gap-16 pb-20 sm:gap-24">
@@ -25,15 +24,15 @@ export default function Home() {
       <section className="mx-auto w-full max-w-4xl px-4 pt-14 text-center sm:px-6 sm:pt-24">
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
           <span className="size-1.5 rounded-full bg-emerald-500" />
-          Free online tools · no signup
+          ToolNest · no signup
         </p>
         <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-6xl dark:text-white">
-          {total > 0 ? `${formatNumber(total, { decimals: 0 })} tools.` : "Every tool you need."}
+          {formatNumber(total, { decimals: 0 })} free online tools
           <br />
           <span className="text-zinc-500 dark:text-zinc-400">Right in your browser.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-          PDF, image, text, developer, finance and everyday tools in {availableStudios.length} studios. Open a tool, get it done, leave — nothing to install.
+          Merge PDFs, resize images, format JSON or calculate a loan payment. Browse {availableStudios.length} categories or search for a tool by name.
         </p>
         <div className="mx-auto mt-8 max-w-xl">
           <HeroSearchButton />
@@ -49,12 +48,12 @@ export default function Home() {
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Tools grouped by what you&apos;re working on.</p>
           </div>
           <Link href="/studios" className="flex items-center gap-1 text-sm font-medium text-zinc-700 hover:underline dark:text-zinc-300">
-            All studios <ArrowRight className="size-4" />
+            All tools <ArrowRight className="size-4" />
           </Link>
         </div>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {availableStudios.map((s) => {
-            const count = TOOLS_BY_STUDIO[s.slug]?.length ?? 0;
+            const count = toolsByStudio[s.slug]?.length ?? 0;
             return (
               <li key={s.slug}>
                 <Link
@@ -78,7 +77,7 @@ export default function Home() {
 
       {popular.length > 0 && (
         <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">Popular tools</h2>
+          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-white">Featured tools</h2>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {popular.map((t) => {
               const s = availableStudios.find((x) => x.slug === t.studio)!;

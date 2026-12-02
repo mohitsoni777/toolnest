@@ -6,6 +6,7 @@ import { ChevronRight, HelpCircle, ListOrdered, Lock, Globe, Lightbulb } from "l
 import type { ToolMeta } from "@/types/tool";
 import { ACCENT_TEXT, getStudio } from "@/lib/studios";
 import { SITE_NAME, SITE_URL, studioPath, toolPath } from "@/lib/site";
+import { relatedTools } from "@/lib/related-tools";
 import { cn } from "@/lib/cn";
 import { ToolIcon } from "./tool-icon";
 import { ToolFrame } from "./tool-frame";
@@ -27,18 +28,12 @@ export function toolMetadata(studio: string, metas: ToolMeta[], slug: string): M
   return {
     title,
     description: meta.description,
+    robots: meta.available === false ? { index: false, follow: true } : undefined,
     keywords: meta.keywords,
     alternates: { canonical: url },
     openGraph: { title, description: meta.description, url, siteName: SITE_NAME, type: "website" },
     twitter: { card: "summary", title, description: meta.description },
   };
-}
-
-function pickRelated(meta: ToolMeta, metas: ToolMeta[], n: number): ToolMeta[] {
-  const others = metas.filter((m) => m.slug !== meta.slug);
-  const same = others.filter((m) => m.category === meta.category);
-  const rest = others.filter((m) => m.category !== meta.category && m.priority === "P0");
-  return [...same, ...rest].slice(0, n);
 }
 
 export interface ToolPageProps {
@@ -52,7 +47,7 @@ export function ToolPage({ studio, metas, slug, Host }: ToolPageProps) {
   const meta = metas.find((m) => m.slug === slug);
   const info = getStudio(studio);
   if (!meta || !info) notFound();
-  const related = pickRelated(meta, metas, 6);
+  const related = relatedTools(meta);
   const url = `${SITE_URL}${toolPath(studio, slug)}`;
 
   const ld: Record<string, unknown>[] = [
@@ -87,7 +82,7 @@ export function ToolPage({ studio, metas, slug, Host }: ToolPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-      <JsonLd data={ld} />
+      <JsonLd data={meta.available === false ? ld.filter((item) => item["@type"] === "BreadcrumbList") : ld} />
       <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
         <Link href="/" className="hover:text-zinc-900 dark:hover:text-zinc-100">Home</Link>
         <ChevronRight className="size-3.5" />
@@ -176,9 +171,9 @@ export function ToolPage({ studio, metas, slug, Host }: ToolPageProps) {
               <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">Related tools</h2>
               <ul className="flex flex-col gap-2">
                 {related.map((r) => (
-                  <li key={r.slug}>
+                  <li key={r.id}>
                     <Link
-                      href={toolPath(studio, r.slug)}
+                      href={toolPath(r.studio, r.slug)}
                       className="flex items-start gap-3 rounded-xl border border-zinc-200 p-3 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
                     >
                       <ToolIcon name={r.icon} fallback={info.icon} className={cn("mt-0.5 size-4 shrink-0", ACCENT_TEXT[info.accent])} />
@@ -193,7 +188,7 @@ export function ToolPage({ studio, metas, slug, Host }: ToolPageProps) {
             </section>
           )}
           <Link href={studioPath(studio)} className="text-sm font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300">
-            All {metas.length} tools in {info.name} →
+            Browse {info.name}
           </Link>
         </aside>
       </div>

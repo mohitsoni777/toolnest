@@ -4,7 +4,7 @@ export default defineTool({
   id: "CALC-030",
   slug: "bmr-calculator",
   studio: "calculator",
-  name: "BMR Calculator",
+  name: "BMR and Daily Calorie Calculator",
   title: "BMR Calculator – Basal Metabolic Rate & Daily Calories",
   description:
     "Estimate your basal metabolic rate with the Mifflin-St Jeor or Harris-Benedict equation, then see the daily calories you use at each activity level.",

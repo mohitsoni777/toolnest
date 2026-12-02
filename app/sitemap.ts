@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_TOOLS } from "@/features/catalog.generated";
-import { availableStudios } from "@/lib/catalog";
+import { availableStudios, availableTools } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...ALL_TOOLS.map((t) => ({
+    ...availableTools.map((t) => ({
       url: `${SITE_URL}/${t.studio}/${t.slug}`,
       changeFrequency: "monthly" as const,
       priority: t.priority === "P0" ? 0.7 : 0.5,

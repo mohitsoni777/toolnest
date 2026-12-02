@@ -38,5 +38,11 @@ export default defineTool({
       a: "Use JPG or WebP for photos to keep files small, and PNG for screenshots, logos or images that need a transparent background. WebP gives the smallest files in modern browsers.",
     },
   ],
+  examples: [
+    {
+      title: "Resize a landscape photo without stretching it",
+      body: "A 4000 × 3000 photo has a 4:3 aspect ratio. With proportions locked, setting the width to 1200 pixels produces a 1200 × 900 image.",
+    },
+  ],
   privacy: "local",
 });

@@ -4,7 +4,7 @@ export default defineTool({
   id: "IMG-019",
   slug: "grayscale-and-monochrome",
   studio: "image",
-  name: "Grayscale & Monochrome",
+  name: "Grayscale and Black-and-White Image Converter",
   title: "Grayscale & Black and White Converter – Film Filters, Dithering",
   description:
     "Convert photos to grayscale, pure black and white (with Otsu threshold and dithering) or a film look with grain and toning. Live before/after, batch, no upload.",

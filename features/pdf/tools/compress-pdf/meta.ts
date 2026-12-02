@@ -42,5 +42,11 @@ export default defineTool({
       a: "No. All compression runs in your browser on your device, so even very large or confidential PDFs are never sent anywhere.",
     },
   ],
+  examples: [
+    {
+      title: "Prepare a searchable PDF for email",
+      body: "For a report with selectable text and large photos, start with Balanced. Compare the chart labels at full size, then check the resulting file size against the email limit.",
+    },
+  ],
   privacy: "local",
 });

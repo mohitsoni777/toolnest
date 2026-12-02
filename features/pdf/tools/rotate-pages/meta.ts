@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-005",
   slug: "rotate-pages",
   studio: "pdf",
-  name: "Rotate Pages",
+  name: "Rotate PDF Pages",
   title: "Rotate PDF Pages – 90°, 180°, 270° or Any Custom Angle",
   description:
     "Rotate all or selected PDF pages by 90°, 180° or 270°, or straighten scans with a custom angle. See every change on the thumbnails before saving.",
@@ -36,6 +36,12 @@ export default defineTool({
     {
       q: "Can I rotate only some pages?",
       a: "Yes. Click thumbnails to select pages (shift-click for a run), or type ranges like 2-4, 7 or keywords such as even, then rotate just those. With nothing selected, the toolbar rotates all pages.",
+    },
+  ],
+  examples: [
+    {
+      title: "Fix one sideways page",
+      body: "If page 3 of a report is sideways, select that page and rotate it 90° in the direction that makes the text upright. Check the thumbnail before saving.",
     },
   ],
   privacy: "local",

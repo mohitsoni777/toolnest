@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Wrench, ShieldCheck, Zap, Cpu, CheckCircle2 } from "lucide-react";
 
@@ -17,10 +18,10 @@ export default function AboutPage() {
           <Wrench className="w-4 h-4" /> About ToolNest Platform
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight">
-          Browser-first productivity for everyone.
+          About ToolNest
         </h1>
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          ToolNest was built with a simple mission: empower developers, writers, designers, and creators with fast, privacy-first web utilities that execute 100% locally in your browser.
+          ToolNest offers free tools for working with documents, images, text and numbers. Open a tool, enter your data and use the result without creating an account.
         </p>
       </div>
 
@@ -32,7 +33,7 @@ export default function AboutPage() {
           </div>
           <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Privacy First</h3>
           <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            No server uploads, no data logging, and no backend data collection. All string processing, formatting, and file parsing happens strictly within your local DOM.
+            Local tools process your input on your device. Tools that need a remote service explain what they send before you use them.
           </p>
         </div>
 
@@ -40,9 +41,9 @@ export default function AboutPage() {
           <div className="p-3 w-fit rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
             <Zap className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Sub-Second Speed</h3>
+          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Working with large files</h3>
           <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Eliminates network latency. With zero round-trip API calls to remote servers, every tool responds instantly to keystrokes and configuration changes.
+            For browser-based tasks such as merging PDFs or resizing photos, processing time depends on the file size and the memory available on your device.
           </p>
         </div>
 
@@ -50,9 +51,9 @@ export default function AboutPage() {
           <div className="p-3 w-fit rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">
             <Cpu className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Unified Studios</h3>
+          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Find a tool</h3>
           <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Instead of navigating dozens of disconnected single-purpose web pages, ToolNest organizes tools into cohesive Studio Workspaces for fluid multi-tasking.
+            Browse the <Link href="/studios" className="underline">tool directory</Link> by category, or search by name. Each tool page includes instructions and answers to common questions.
           </p>
         </div>
       </div>

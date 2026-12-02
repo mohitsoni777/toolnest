@@ -1,3 +1,4 @@
+import { apiBase } from "./logic";
 import { defineTool } from "@/types/tool";
 
 export default defineTool({
@@ -50,6 +51,7 @@ export default defineTool({
       a: "Each file can be up to 40 MB. Files are converted one at a time, so a batch of several files takes a little longer.",
     },
   ],
+  available: Boolean(apiBase(process.env.NEXT_PUBLIC_PUB_API)),
   privacy: "network",
   networkNote: "Your .pub file is sent to the ToolNest conversion server, converted, and deleted immediately. Nothing is stored.",
 });

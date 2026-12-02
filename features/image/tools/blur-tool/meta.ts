@@ -4,7 +4,7 @@ export default defineTool({
   id: "IMG-017",
   slug: "blur-tool",
   studio: "image",
-  name: "Blur Tool",
+  name: "Blur an Image",
   title: "Blur Image Online – Gaussian & Box Blur with Live Preview",
   description:
     "Blur a whole image with a Gaussian or box blur, set the radius in pixels, and compare before and after live. Batch blur and download as PNG, JPG or WebP. No upload.",

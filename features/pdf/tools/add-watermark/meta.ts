@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-010",
   slug: "add-watermark",
   studio: "pdf",
-  name: "Add Watermark",
+  name: "Add a Watermark to PDF",
   title: "Add Watermark to PDF – Text or Image, Opacity and Rotation",
   description:
     "Watermark a PDF with text like CONFIDENTIAL or with your logo. Set size, opacity, rotation and position, tile it, or place it behind the content.",
@@ -37,6 +37,12 @@ export default defineTool({
     {
       q: "Does a watermark make the file much bigger?",
       a: "Text watermarks add only a few kilobytes. An image watermark is stored once and reused on every page, so the size grows by roughly the size of the image file.",
+    },
+  ],
+  examples: [
+    {
+      title: "Mark a review copy as a draft",
+      body: "Enter DRAFT, place it diagonally across the page and lower the opacity until the underlying text is readable. Apply it to all pages of the review copy.",
     },
   ],
   privacy: "local",

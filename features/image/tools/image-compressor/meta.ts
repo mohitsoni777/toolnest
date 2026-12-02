@@ -52,5 +52,11 @@ export default defineTool({
       a: "No. Decoding, compression and ZIP creation all run in your browser, and the compression library is bundled with the page instead of being loaded from a CDN. Your images never leave your device.",
     },
   ],
+  examples: [
+    {
+      title: "Fit a photo into a 200 KB upload limit",
+      body: "Select Target file size and enter 200 KB. Inspect the preview at full size and check the downloaded size. If text looks blurred, try reducing the pixel dimensions before compressing again.",
+    },
+  ],
   privacy: "local",
 });

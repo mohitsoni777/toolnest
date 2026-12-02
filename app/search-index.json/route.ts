@@ -1,5 +1,4 @@
-import { ALL_TOOLS } from "@/features/catalog.generated";
-import { availableStudios } from "@/lib/catalog";
+import { availableStudios, availableTools } from "@/lib/catalog";
 
 export const dynamic = "force-static";
 
@@ -7,6 +6,6 @@ export const dynamic = "force-static";
 export function GET() {
   return Response.json({
     s: availableStudios.map((s) => [s.slug, s.name, s.description]),
-    t: ALL_TOOLS.map((t) => [t.studio, t.slug, t.name, t.description, t.keywords.join(" "), t.category]),
+    t: availableTools.map((t) => [t.studio, t.slug, t.name, t.description, t.keywords.join(" "), t.category]),
   });
 }

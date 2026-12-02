@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-004",
   slug: "delete-pages",
   studio: "pdf",
-  name: "Delete Pages",
+  name: "Delete PDF Pages",
   title: "Delete Pages from PDF – Remove Pages Online with Undo",
   description:
     "Remove unwanted pages from a PDF: click thumbnails or type ranges to mark pages, undo any change, then download the shorter PDF. No upload needed.",
@@ -36,6 +36,12 @@ export default defineTool({
     {
       q: "Why can't I delete every page?",
       a: "A PDF must contain at least one page, so the tool asks you to keep at least one. To discard the whole document, simply delete the file.",
+    },
+  ],
+  examples: [
+    {
+      title: "Remove blank scan pages",
+      body: "In a six-page scan with blanks on pages 2 and 5, select those two thumbnails for removal. The saved PDF contains the original pages 1, 3, 4 and 6.",
     },
   ],
   privacy: "local",

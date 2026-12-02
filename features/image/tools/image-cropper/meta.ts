@@ -52,5 +52,11 @@ export default defineTool({
       a: "No. Cropping, rotating and saving all happen in your browser on your device, so your photos are never sent to a server.",
     },
   ],
+  examples: [
+    {
+      title: "Make a square profile image",
+      body: "Choose the 1:1 ratio and position the crop around the face. For a circular image with transparent corners, choose Circle and save as PNG.",
+    },
+  ],
   privacy: "local",
 });

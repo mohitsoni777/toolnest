@@ -4,7 +4,7 @@ export default defineTool({
   id: "IMG-013",
   slug: "brightness-adjuster",
   studio: "image",
-  name: "Brightness Adjuster",
+  name: "Image Brightness Adjuster",
   title: "Brightness Adjuster – Brighten or Darken Photos Online",
   description:
     "Brighten dark photos or darken bright ones with a live before/after slider and histogram. Choose a natural, linear or even shift, then download or copy. No upload.",

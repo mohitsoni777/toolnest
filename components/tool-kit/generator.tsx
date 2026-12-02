@@ -33,9 +33,9 @@ export interface GeneratorToolProps {
 
 function BlockView({ b }: { b: DocBlock }) {
   switch (b.type) {
-    case "h1": return <h1 className="mb-3 text-xl font-semibold text-zinc-900">{b.text}</h1>;
-    case "h2": return <h2 className="mb-1.5 mt-4 text-base font-semibold text-zinc-900">{b.text}</h2>;
-    case "h3": return <h3 className="mb-1 mt-3 text-sm font-semibold text-zinc-900">{b.text}</h3>;
+    case "h1": return <h3 className="mb-3 text-xl font-semibold text-zinc-900">{b.text}</h3>;
+    case "h2": return <h4 className="mb-1.5 mt-4 text-base font-semibold text-zinc-900">{b.text}</h4>;
+    case "h3": return <h5 className="mb-1 mt-3 text-sm font-semibold text-zinc-900">{b.text}</h5>;
     case "p": return <p className="mb-2.5 whitespace-pre-line text-sm leading-relaxed text-zinc-800">{b.text}</p>;
     case "small": return <p className="mb-2 whitespace-pre-line text-xs leading-relaxed text-zinc-500">{b.text}</p>;
     case "li": return <li className="ml-5 list-disc text-sm leading-relaxed text-zinc-800">{b.text}</li>;
@@ -140,7 +140,7 @@ export function GeneratorTool({
         ) : doc && "error" in doc ? (
           <Alert tone="error">{doc.error}</Alert>
         ) : ok?.kind === "document" ? (
-          <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-700">
+          <div data-nosnippet="" className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-700">
             {ok.blocks.map((b, i) => (
               <Fragment key={i}>
                 <BlockView b={b} />

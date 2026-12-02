@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TOOLS_BY_STUDIO } from "@/features/catalog.generated";
 import { ACCENT_TEXT } from "@/lib/studios";
-import { availableStudios } from "@/lib/catalog";
+import { availableStudios, toolsByStudio } from "@/lib/catalog";
 import { toolPath } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { ToolIcon } from "@/components/site/tool-icon";
 
 export const metadata: Metadata = {
-  title: "All Studios – Free Browser Tools by Category",
+  title: "Free Online Tools by Category",
   description: "Find a free tool by name or category. Browse PDF editors, image tools, text utilities, developer tools and calculators in the ToolNest directory.",
   alternates: { canonical: "/studios" },
 };
@@ -33,13 +32,13 @@ export default function StudiosPage() {
               <span>
                 <span className="block font-medium text-zinc-900 dark:text-zinc-100">{s.name}</span>
                 <span className="mt-1 block text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{s.description}</span>
-                <span className="mt-2 block text-xs font-medium text-zinc-400">{TOOLS_BY_STUDIO[s.slug]?.length ?? 0} tools</span>
+                <span className="mt-2 block text-xs font-medium text-zinc-400">{toolsByStudio[s.slug]?.length ?? 0} tools</span>
               </span>
             </Link>
             <ul className="mt-2 space-y-1 px-5 pb-4">
-              {TOOLS_BY_STUDIO[s.slug].map((tool) => (
+              {toolsByStudio[s.slug].map((tool) => (
                 <li key={tool.slug}>
-                  <Link href={toolPath(s.slug, tool.slug)} className="text-sm text-zinc-700 hover:underline dark:text-zinc-300">
+                  <Link prefetch={false} href={toolPath(s.slug, tool.slug)} className="text-sm text-zinc-700 hover:underline dark:text-zinc-300">
                     {tool.name}
                   </Link>
                 </li>

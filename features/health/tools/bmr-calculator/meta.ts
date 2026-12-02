@@ -4,7 +4,7 @@ export default defineTool({
   id: "HEALTH-002",
   slug: "bmr-calculator",
   studio: "health",
-  name: "BMR Calculator",
+  name: "BMR Formula Comparison Calculator",
   title: "BMR Calculator – Basal Metabolic Rate (Mifflin-St Jeor)",
   description:
     "Estimate your basal metabolic rate in calories per day with the Mifflin-St Jeor equation, compare other formulas and see calories at each activity level.",

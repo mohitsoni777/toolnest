@@ -4,7 +4,7 @@ export default defineTool({
   id: "IMG-014",
   slug: "contrast-adjuster",
   studio: "image",
-  name: "Contrast Adjuster",
+  name: "Image Contrast Adjuster",
   title: "Contrast Adjuster – Increase or Reduce Image Contrast Online",
   description:
     "Increase or reduce image contrast with a live before/after slider and histogram, plus an auto-levels stretch for flat, hazy photos. Private and free in your browser.",

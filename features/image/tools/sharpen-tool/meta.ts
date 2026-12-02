@@ -4,7 +4,7 @@ export default defineTool({
   id: "IMG-018",
   slug: "sharpen-tool",
   studio: "image",
-  name: "Sharpen Tool",
+  name: "Sharpen an Image",
   title: "Sharpen Image Online – Unsharp Mask with Amount, Radius & Threshold",
   description:
     "Sharpen soft photos with an adjustable unsharp mask (amount, radius, threshold) or a classic 3×3 kernel, add detail enhancement, and check results at 100%. No upload.",

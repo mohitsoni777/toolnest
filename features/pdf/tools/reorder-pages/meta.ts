@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-006",
   slug: "reorder-pages",
   studio: "pdf",
-  name: "Reorder Pages",
+  name: "Reorder PDF Pages",
   title: "Reorder PDF Pages – Drag and Drop to Rearrange, with Undo",
   description:
     "Rearrange PDF pages by dragging thumbnails. Move several selected pages at once, reverse or collate duplex scans, undo any step, then save.",
@@ -36,6 +36,12 @@ export default defineTool({
     {
       q: "Does reordering change anything else?",
       a: "No. Only the page order changes. Page content, bookmarks, links, form fields and document information are kept, because the pages are rearranged inside the original document rather than copied.",
+    },
+  ],
+  examples: [
+    {
+      title: "Put a scanned cover back at the front",
+      body: "If a five-page scan has the cover at the end, drag the fifth thumbnail ahead of the first. The saved order is 5, 1, 2, 3, 4.",
     },
   ],
   privacy: "local",

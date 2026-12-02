@@ -38,5 +38,11 @@ export default defineTool({
       a: "Margins are measured on the page as you see it, so top always means the visual top, even on rotated pages. The same margins in millimetres are applied to every chosen page; pages too small for them are reported instead of being cropped.",
     },
   ],
+  examples: [
+    {
+      title: "Trim an oversized margin on a single scan",
+      body: "Choose the affected page, drag the crop box inside its white border and check that no text falls outside the box. Apply it to the selected page.",
+    },
+  ],
   privacy: "local",
 });

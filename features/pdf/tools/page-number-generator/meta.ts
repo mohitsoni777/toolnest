@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-009",
   slug: "page-number-generator",
   studio: "pdf",
-  name: "Page Number Generator",
+  name: "Add Page Numbers to PDF",
   title: "Add Page Numbers to PDF – Header or Footer, Page X of Y",
   description:
     "Add page numbers to a PDF in the header or footer: Page X of Y, Roman numerals, custom labels, any font and size, skip the cover. Live preview.",
@@ -41,6 +41,12 @@ export default defineTool({
     {
       q: "Is my document uploaded?",
       a: "No. The numbers are drawn into the PDF by your browser, so the file never leaves your device.",
+    },
+  ],
+  examples: [
+    {
+      title: "Number a report after the cover",
+      body: "For a six-page report, choose pages 2-6 and start numbering at 1. The cover stays unnumbered and the five report pages receive labels 1 through 5.",
     },
   ],
   privacy: "local",

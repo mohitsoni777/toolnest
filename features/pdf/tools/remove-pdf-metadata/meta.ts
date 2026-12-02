@@ -38,5 +38,11 @@ export default defineTool({
       a: "The edited file is written fresh: removed fields and the old XMP stream are not just unlinked but dropped, along with other unused objects. The file's internal ID number is kept, as it contains no personal information.",
     },
   ],
+  examples: [
+    {
+      title: "Check a document before sharing it",
+      body: "If the Author field contains a personal name, select that field and review the XMP settings. Download the cleaned copy and inspect its properties again. Text printed on the pages still needs a separate check.",
+    },
+  ],
   privacy: "local",
 });

@@ -4,7 +4,7 @@ export default defineTool({
   id: "PDF-003",
   slug: "extract-pages",
   studio: "pdf",
-  name: "Extract Pages",
+  name: "Extract PDF Pages",
   title: "Extract Pages from PDF – Pick Pages Visually, Save a New PDF",
   description:
     "Pick pages from a PDF by clicking thumbnails or typing ranges, then save them as a new PDF or as one file per page. Fast, private and free.",
@@ -37,6 +37,12 @@ export default defineTool({
     {
       q: "What page ranges can I type?",
       a: "Single pages and ranges separated by commas, such as 1-3, 7, 10-. A range without an end runs to the last page, and the words odd, even, all and last also work.",
+    },
+  ],
+  examples: [
+    {
+      title: "Save a chapter from a report",
+      body: "For pages 4 through 7 and the appendix on page 12, enter 4-7,12. Choose one combined PDF to get a five-page extract in the original order.",
     },
   ],
   privacy: "local",
