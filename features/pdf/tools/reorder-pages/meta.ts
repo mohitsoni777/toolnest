@@ -5,9 +5,9 @@ export default defineTool({
   slug: "reorder-pages",
   studio: "pdf",
   name: "Reorder PDF Pages",
-  title: "Reorder PDF Pages – Drag and Drop to Rearrange, with Undo",
+  title: "Reorder PDF Pages or Interleave Scanned Fronts and Backs",
   description:
-    "Rearrange PDF pages by dragging thumbnails. Move several selected pages at once, reverse or collate duplex scans, undo any step, then save.",
+    "Drag PDF pages into order or interleave odd and even pages from a double-sided scan. Choose the order of the backs, preview the result and save in your browser.",
   category: "Pages",
   priority: "P0",
   icon: "ArrowDownUp",
@@ -21,6 +21,10 @@ export default defineTool({
     "Use Undo, Redo or Original order if needed, then click Save new order.",
   ],
   faq: [
+    {
+      q: "What if the odd and even pages are in two different PDF files?",
+      a: "First combine them with Merge PDF. Put the file containing the fronts first and the file containing the backs second. Open the combined PDF here and check the printed page numbers to choose the right interleave option.",
+    },
     {
       q: "Can I move several pages at once?",
       a: "Yes. Select pages by clicking them (shift-click selects a run), then drag any selected page: all selected pages move together and keep their order. The Earlier, Later, Move to start and Move to end buttons work on the selection too.",
@@ -39,6 +43,10 @@ export default defineTool({
     },
   ],
   examples: [
+    {
+      title: "Put a six-page scan back in reading order",
+      body: "Look at the printed page numbers in the thumbnails. If they read 1, 3, 5, 6, 4, 2, choose Collate duplex scan. If they read 1, 3, 5, 2, 4, 6, choose Interleave halves. Both should give 1, 2, 3, 4, 5, 6. If the order looks wrong, choose Undo before trying the other option.",
+    },
     {
       title: "Put a scanned cover back at the front",
       body: "If a five-page scan has the cover at the end, drag the fifth thumbnail ahead of the first. The saved order is 5, 1, 2, 3, 4.",

@@ -5,8 +5,8 @@ export default defineTool({
   slug: "json-compare",
   studio: "developer",
   name: "JSON Compare",
-  title: "JSON Compare – Diff Two JSON Documents Side by Side",
-  description: "Compare two JSON documents with a side-by-side or inline diff, a list of changed paths, and options to ignore formatting, key order or array order.",
+  title: "Compare JSON Files and Ignore Key or Array Order",
+  description: "Diff two JSON files side by side. Ignore key or array order, see which values changed by JSON path, and export the differences. Both files stay in your browser.",
   category: "JSON Tools",
   priority: "P0",
   icon: "GitCompare",
@@ -47,6 +47,10 @@ export default defineTool({
     },
   ],
   examples: [
+    {
+      title: "Compare two API responses when tags arrive in a different order",
+      body: "Paste {\"tags\":[\"red\",\"blue\"],\"count\":2} on the left and {\"tags\":[\"blue\",\"red\"],\"count\":3} on the right. Turn on Ignore formatting and Ignore array order. In Changes, only $.count should change, from 2 to 3. Leave array order on its default setting when positions matter, such as steps in a recipe.",
+    },
     {
       title: "Spot the change",
       body: 'Original: {"name":"Ada","roles":["admin"],"active":true}\nChanged:  {"name":"Ada","roles":["admin","editor"],"active":false}\n\nChanges: + $.roles[1]: "editor" and ~ $.active: true -> false.',

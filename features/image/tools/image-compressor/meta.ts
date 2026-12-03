@@ -5,7 +5,7 @@ export default defineTool({
   slug: "image-compressor",
   studio: "image",
   name: "Image Compressor",
-  title: "Image Compressor – Reduce JPG, PNG & WebP File Size Online",
+  title: "Image Compressor – Compress JPG, PNG or WebP to a Target KB Size",
   description:
     "Compress JPG, PNG, WebP and HEIC images by quality or to a target size in KB, compare before and after, and batch-download as ZIP. Nothing is uploaded.",
   category: "Optimization",
@@ -37,7 +37,7 @@ export default defineTool({
     },
     {
       q: "How does the target file size work?",
-      a: "The compressor searches for the highest quality whose file fits under your limit by bisection, using about eight test encodes per size. If even the lowest quality is too large, it scales the image down step by step until it fits.",
+      a: "The compressor adjusts quality or image dimensions to try to meet the limit. Check the size shown for each result. If it cannot reach the target, it tells you. When an upload form also requires particular dimensions, check the output width and height before submitting.",
     },
     {
       q: "Is PNG compression lossless?",
@@ -53,6 +53,10 @@ export default defineTool({
     },
   ],
   examples: [
+    {
+      title: "Fit a JPG into a form with a strict 100,000-byte limit",
+      body: "Choose Target file size and enter 97 KB. ToolNest uses 1,024 bytes per KB, so this targets 99,328 bytes and leaves a small margin. Check the downloaded file size and dimensions against the form requirements. With several photos, the target applies to each file individually.",
+    },
     {
       title: "Fit a photo into a 200 KB upload limit",
       body: "Select Target file size and enter 200 KB. Inspect the preview at full size and check the downloaded size. If text looks blurred, try reducing the pixel dimensions before compressing again.",
